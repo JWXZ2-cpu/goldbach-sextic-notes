@@ -1,0 +1,18 @@
+Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+'SexticPrimePowerBudget.nonprimeRepresentations_le_three_sqrt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SexticPrimePowerBudget.task_threshold_forces_rich_primePairs' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SexticPrimePowerBudget.fixedShiftSexticGoldbach_of_task' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SexticPrimePowerBudget.task_of_eventual_weighted_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SexticMangoldtBridge.mangoldtPairs_sub_weighted_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SexticMangoldtBridge.task_of_mangoldt_rpow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SexticMangoldtBridge.task_of_mangoldt_sqrt_logCube' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SexticReflection.binary_powers_eq_midpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SexticReflection.threshold_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SexticReflection.nonprimitive_left_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SexticReflection.frozen_iff_oddLeft' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SexticSievedPairs.pointwise_bad_population' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SexticSievedPairs.factors_on_both_sides' depends on axioms: [propext, Classical.choice, Quot.sound]

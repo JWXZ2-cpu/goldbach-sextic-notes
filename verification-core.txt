@@ -1,0 +1,61 @@
+Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+[SexticPrimePairReduction]
+'SexticPrimePairReduction.sufficient_for_frozen_statement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SexticPrimePairReduction.frozen_failure_log_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SexticPrimePairReduction.frozen_failures_bounded_by_few_prime_pairs' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SexticPrimePairReduction.major_quarter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SexticPrimePairReduction.sufficient_for_frozen_statement_on_sqrt_complement' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SexticPrimePairReduction.sufficient_for_frozen_statement_of_sextic_deep_minor_floor' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SexticPrimePairReduction.sufficient_for_frozen_statement_under_grh' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SexticPrimePairReduction.deepArcEnergy_eventually_gt_linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SexticPrimePairReduction.goldbach_of_frozen_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SexticPrimePairReduction.card_sixth_power_differences_le_divisors' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+[SexticPrimePowerBudget]
+'SexticPrimePowerBudget.nonprimeRepresentations_le_three_sqrt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SexticPrimePowerBudget.task_threshold_forces_rich_primePairs' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SexticPrimePowerBudget.fixedShiftSexticGoldbach_of_task' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SexticPrimePowerBudget.task_of_eventual_weighted_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+[SexticMobiusSplit]
+'SexticMobiusSplit.divisor_indicator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SexticMobiusSplit.joint_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SexticMobiusSplit.split_at_sextic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SexticMobiusSplit.frozen_count_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SexticMobiusSplit.large_prime_contribution' depends on axioms: [propext, Classical.choice, Quot.sound]
+[SexticRoughDual]
+'SexticRoughDual.score_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SexticRoughDual.short_sum_counts_primes' depends on axioms: [propext, Classical.choice, Quot.sound]
+[SexticRoughDualMass]
+'SexticRoughDualMass.squarefree_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SexticRoughDualMass.pointwise_pool' depends on axioms: [propext, Classical.choice, Quot.sound]
+[SexticFactorMinorant]
+'SexticFactorMinorant.incidence_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SexticFactorMinorant.frozen_of_incidence_saving' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SexticFactorMinorant.remaining_level' depends on axioms: [propext, Classical.choice, Quot.sound]
+[SexticComplementIncidence]
+'SexticComplementIncidence.slice_duality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SexticComplementIncidence.local_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SexticComplementIncidence.count_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SexticComplementIncidence.frozen_of_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+[SexticCloseSemiprimes]
+'SexticCloseSemiprimes.close_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SexticCloseSemiprimes.retained_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+[SexticSwitchedBand]
+'SexticSwitchedBand.fixed_factor_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SexticSwitchedBand.pool_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SexticSwitchedBand.band_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SexticSwitchedBand.harmonic_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SexticSwitchedBand.budget_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]

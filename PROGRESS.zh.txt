@@ -1,0 +1,51 @@
+2026-12-03　六次幂引理续做记录
+任务 L-goldbach-cut-38f18a53df46c47e0eb4ef79
+
+本轮文件在工作区 tmp/goldbach-tooling/SexticMobiusSplit.lean，只导入 Mathlib。
+锁定工具链 Lean 4.36.0 本地编译通过。五项核心声明的 #print axioms 输出都只含 propext、Classical.choice、Quot.sound。
+
+令 T=2n^6，Y=⌊n^5/2⌋，b=T-p，p 遍历素数幂，且 b≥2。以 μ 表示莫比乌斯函数，Ω 表示计重数的素因子个数。一个表示的精确权重为
+    1_{b 为素数幂} = Σ_{d|b} -μ(d)Ω(d)。
+对 d≤Y 和 d>Y 分开求和，后一组写成 k=b/d，严格有 k<4n。frozen_count_split 给出对全部 p 求和后与领取回执的原计数完全相等的公式。joint_count 在同一个补数集合上从各个互素计数恢复无平方因子 d 的整除计数。系数有正有负，上一轮对单个模数的单边下界不足以代入组合。
+
+续做时先看 large_prime_contribution。若 b 本身是大于 Y 的素数，小除数项为 0，余项为 1。这说明估计余项时必须保留这部分正贡献。可比较等价式 Σ_{dk=b} μ(d)Ω(k)，其中 k=1 的项自动为零。此式来自 divisor_indicator 证明内的莫比乌斯反演。下一步要估计对 p 求和后的带符号总量，目标是对每个充分大的 n 超过 2⌊√T⌋⌊log₂ T⌋。此次取得的是精确恒等式，原任务的逐点下界仍待证明，尚未 submit。
+
+2026-12-03　同日续做
+
+研究台本次单题查询返回 proved=false、resolved=false、active_claims=2、pending_verifications=0。该记录只描述查询时的公开状态。
+
+新增本地文件 tmp/goldbach-tooling/SexticRoughDual.lean 和 SexticRoughDualMass.lean。社区输入使用 Conjectures.Goldbach.RoughFifthMass 和 RoughFifthSquareError。两者均在本地从源码编译。新主定理 pointwise_pool 仅依赖 propext、Classical.choice、Quot.sound。
+
+把 p 限制为 T/3<p<2T/3 的素数，b=T-p 为无平方因子数且 minFac(b)^5>T。在每个充分大的 T=2n^6 上，这一候选集的大小至少为 aT/(log T)^2，其中 a>0 为统一常数。这一数量超过冻结门槛。对其中每个 b，求和 Σ_{d|b, d≤Y} μ(d)Ω(b/d) 正好得到 b 为素数的指示函数。理由是 n≥512 时 minFac(b)>4n，每个 d>Y 的除数都满足 b/d=1，因而权重为零。此结论适用于这个候选集。
+
+下一步需对这些 p 的短除数和证明逐点下界。每个 p 的得分可以是 0 或 1，候选总数的下界本身无法给出得分之和的下界。另一种读法是使用社区 RoughFifthBridge 的恒等式，联合估计 Liouville 带符号和以及恰有三个素因子的补数。单独的候选数估计仍允许有很多两个或四个素因子的补数。
+
+2026-12-03　素因子计数下界
+
+SexticFactorMinorant.lean 中的三个声明已经本地核验。对上述固定候选集 C，S 是各补数 b 中不同素因子 r 满足 r²≤b 的出现次数之和。P 是同一补数中两个这样的素因子组成的无序对数之和，只保留乘积≤⌊√T⌋的对。R 是 C 中补数为素数的表示数。Lean 给出 R ≥ |C|−S+P/2。单个补数的小素因子数 j≤4，重叠对数至多为 j(j−1)/2，这是系数 1/2 的来源。若存在统一的 δ>0，使每个充分大的 n 满足 S−P/2 ≤ (1−δ)|C|，原题随即成立。这个估计仍待证明。
+
+Slava Chan 的预印本 Theorem (1+1.75) on the Goldbach Conjecture，推论 1.3，见 https://aixiv.science/pdf/aixiv.261111.000001v1.0.pdf 。它下界估计 p+rq=T 的表示数，r=1 或 r 为素数且 r⁴≤q³。该下界同时计入两类表示。社区模块 ChenG3SwitchedUpper 估计较小素因子≥T^τ 的半素数，要求 τ>1/3。候选集的筛选阈值是 T^(1/5)，两项输入未覆盖全部要扣去的表示。
+
+remaining_level 的结论说明，固定两个大于 T^(1/5) 的素因子后，若合成模数 rsm≤√T，则 m¹⁰<T。对这两个因子的交集直接再次使用同一筛法会受此限制。后续应寻找对不同因子乘积求和后的联合估计。
+
+另有一个纸笔化简，尚未加入 Lean。把每个补数的双因子乘积限制改为 rs≤√b，计作 P'。在原先的无平方因子候选集上，R=|C|−S+P'+2B，其中 B 计恰有三个素因子且三者均≤√b 的补数。单个素数的贡献为 1，两个素因子时只有较小者≤√b，贡献为 0。三个素因子时，若最大者>√b，其余两个的乘积<√b，贡献为 0；若最大者<√b，三个两两乘积均>√b，贡献为 −2。四个素因子时，每三个的乘积>T^(3/5)>√b，所以四个素因子都<√b。两两乘积组成三组互补对，每组恰有一个乘积<√b，贡献为 1−4+3=0。无平方因子且 b>1 保证无开方端点等号。这个恒等式仍需要对 S−P' 的实际大小作解析估计。
+
+2026-12-03　补数自身的平方根截断和近等因子的半素数
+
+tmp/goldbach-tooling/SexticComplementIncidence.lean 已核验上段的恒等式。slice_duality 把 k 个素因子的“大乘积”与其余 ω(b)−k 个素因子的“小乘积”配对。count_identity 证明 R+S=|C|+P′+2B。frozen_of_budget 只要求 |C|+P′+2B 超过 S+2⌊√T⌋⌊log₂ T⌋，也允许净余量相对候选总数趋于零。
+
+tmp/goldbach-tooling/SexticCloseSemiprimes.lean 给出无条件的逐点估计。对固定 0<e≤1，将 C 中满足 T−p=rq、r<q≤(1+e)r 且 r,q 均为素数的 p 计入 D_e。close_upper 证明每个充分大的 n 都满足 |D_e|·(ln T)²≤784eT，充分大起点可以依赖 e。证明用 Mathlib 的素数定理控制 (r,(1+e)r] 中的素数个数，然后对 r 求和。若 c 是原候选质量常数，取 e=min(1,c/1568)，retained_mass 给出 |C∖D_e|·(ln T)²≥(c/2)T。这个 e 对所有 n 固定。它删去的是固定相对宽度内的半素数。更不均衡的半素数、三因子和四因子仍可能占据全部其余候选。
+
+查过本地 ChenG3SwitchedUpper 的正式声明，其中较小因子 r≥T^τ，且 1/3<τ<1/2，结论使用带奇异级数的尺度 Θ(T)。FareySemiprimeFactorRectangle 则给出对目标作区间求和的误差界。两者均未提供当前任务所需的全范围逐点估计。继续时应从含 p、r、q 联合素性或带符号总和的估计入手，特别是 T^(1/5)<r<T^(1/3) 的非均衡区域。只缩小平衡半素数带宽没有覆盖这一区域。
+
+两个新增模块均已在锁定的 Lean 4.36.0 编译为 .olean。slice_duality、local_identity、count_identity、frozen_of_budget、close_upper、retained_mass 的公理输出均为 propext、Classical.choice、Quot.sound。冻结命题仍有 sorry，submit 尚未运行。
+
+2026-12-03　整个五次根到三次根因子区间的逐点上界
+
+SexticSwitchedBand.lean 使用社区模块 Conjectures.TwinPrimes.CofactorTwoLinearSieve 中的有限 Selberg 筛、周期同余计数和欧拉乘积估计。这里取两个线性式 q、T−rq，在 q≤Y=⌊T/r⌋ 的区间重新核验余项。对筛模 d 互素于 r，乘以 r 将局部零点数化为目标 T 的 Goldbach 局部零点数。筛素数截止 y 满足 y^16≤18Y，在感兴趣的纤维有 y<r。因而整个区间可使用同一个局部乘积 S(T)=∏_{p|T, p>2}(1+1/(p−2))。
+
+fixed_factor_upper 给出固定 r 的双素数计数上界 4114 S(T)Y/(ln Y)^2。在中央候选集上，band_upper 对所有 T^(1/5)<r<T^(1/3) 求和，得到半素数候选数 ≤16456 S(T)T/(ln T)^2 乘以这一段素数的倒数和 H(T)。harmonic_cost 给出所有偶数 T≥33 的 H(T)=ln(5/3)+O(1/ln T)。pool_upper 把整个候选总数上界压到 4114 S(T)T/(ln T)^2。budget_comparison 严格证明在每个充分大的偶数 T 上，前述半素数上界超过整个候选总数。直接扣除这个上界无法得到正余量。这一比较只涉及所获上界，实际半素数的数量仍待更精确地估计。
+
+两个比较适用所有充分大的偶数，因此没有使用 2n^6 的特殊性。继续研究固定目标时需要更强的联合估计，例如直接控制计数恒等式中的 S−P′−2B，对 S 和 P′ 共用的因子保留抵消。按同一固定因子上界切分区间再相加仍得到相同的倒数和。
+
+Lean 4.36.0 已从源码编译社区输入与新增研究文件，上述五项声明的公理输出均为 propext、Classical.choice、Quot.sound。文献 Althöfer–Chen–Perelli–Pintz, https://arxiv.org/html/2611.09386v1#S5 第 5 节末段明确讨论 β=0 对应的 2n^6。其几乎处处和例外集结论均允许该固定序列的逐点问题继续存在。冻结声明仍待证明，submit 尚未执行。
